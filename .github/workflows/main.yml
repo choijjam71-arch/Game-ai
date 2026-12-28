@@ -1,0 +1,21 @@
+name: Extract Archive
+
+on:
+  workflow_dispatch:
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract zip file
+        run: |
+          mkdir -p ./extracted
+          unzip -o archive.zip -d ./extracted
+
+      - name: Extract tar.gz file
+        run: |
+          mkdir -p ./extracted-tar
+          tar -xzf archive.tar.gz -C ./extracted-tar
