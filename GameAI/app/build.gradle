@@ -1,6 +1,0 @@
-plugins { id 'com.android.application' }
-android {
-    namespace 'com.example.gameai'
-    compileSdk 34
-    defaultConfig { applicationId 'com.example.gameai'; minSdk 30; targetSdk 34; versionCode 1; versionName '1.0' }
-}
