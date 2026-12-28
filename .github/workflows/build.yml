@@ -10,13 +10,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
 
-      - name: Unzip and Build APK
-        run: |
-          unzip -o GameAI.zip
-          chmod +x gradlew
-          ./gradlew assembleDebug
+      - name: Unzip Project
+        run: unzip -o GameAI.zip
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7' # AGP 8.x 기준 (구버전일 경우 '7.5' 등으로 변경)
+
+      - name: Build APK
+        run: gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
