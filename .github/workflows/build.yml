@@ -15,7 +15,6 @@ jobs:
       - name: Unzip and Build APK
         run: |
           unzip -o GameAI.zip
-          cd GameAI
           chmod +x gradlew
           ./gradlew assembleDebug
 
